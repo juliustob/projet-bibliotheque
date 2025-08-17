@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  catalog-db:
+    image: postgres:15
+    container_name: catalog-db
+    environment:
+      POSTGRES_DB: catalog_db
+      POSTGRES_USER: catalog_user
+      POSTGRES_PASSWORD: catalog_pass
+    ports:
+      - "5433:5432"
+    volumes:
+      - catalog_data:/var/lib/postgresql/data
+
+  loans-db:
+    image: postgres:15
+    container_name: loans-db
+    environment:
+      POSTGRES_DB: loans_db
+      POSTGRES_USER: loans_user
+      POSTGRES_PASSWORD: loans_pass
+    ports:
+      - "5434:5432"
+    volumes:
+      - loans_data:/var/lib/postgresql/data
+
+volumes:
+  catalog_data:
+  loans_data:
